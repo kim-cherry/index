@@ -329,6 +329,30 @@
   .tether-body > p { margin-top: 14px; font-size: 16.5px; }
   .tether-body .scope { margin-top: 18px; }
   .tether-rule { margin-top: 18px; padding-top: 12px; border-top: 2px solid var(--ink); color: var(--ink); }
+
+  /* 역부름 */
+  .recall { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); background: var(--night); color: var(--pale); position: relative; overflow: hidden; }
+  .recall-def { padding: 28px 30px 30px; border-right: 1px dashed rgba(255, 255, 255, 0.16); position: relative; }
+  .recall-def h3 { margin: 0; font-family: var(--kr); font-weight: 400; font-size: 34px; line-height: 1.1; color: var(--paper-hi); }
+  .recall-def h3 small { font-family: var(--display); font-size: 18px; letter-spacing: 0.1em; color: var(--rift); margin-left: 10px; }
+  .recall-def p { margin-top: 12px; font-size: 16px; color: var(--pale); }
+  .recall-def svg { position: absolute; right: 18px; top: 16px; width: 60px; height: 70px; overflow: visible; }
+  .recall-def polyline { fill: none; stroke: var(--rift); stroke-width: 2.5; filter: drop-shadow(0 0 5px var(--rift-glow)); }
+  .recall-hypo { padding: 28px 30px 30px; }
+  .recall-hypo .lab { font-size: 10.5px; color: var(--rift); }
+  .recall-eq { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; }
+  .recall-eq span { padding: 4px 10px; border: 1px solid rgba(255, 255, 255, 0.25); color: var(--paper-hi); font-weight: 700; }
+  .recall-eq em { font-style: normal; color: var(--pale-2); font-family: var(--mono); font-weight: 800; }
+  .recall-eq b { padding: 4px 10px; background: var(--rift); color: var(--night); }
+  .recall-bar { margin-top: 18px; height: 10px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), var(--rift)); position: relative; }
+  .recall-bar::before { content: ""; position: absolute; left: 0; top: -4px; bottom: -4px; width: 2px; background: rgba(255, 255, 255, 0.35); }
+  .recall-ends { display: flex; justify-content: space-between; margin-top: 8px; font-size: 10.5px; color: var(--pale-2); }
+  .recall-ends b { color: var(--paper-hi); font-weight: 800; }
+  .recall-hypo p { margin-top: 14px; font-size: 14.5px; color: var(--pale); }
+  @media (max-width: 960px) {
+    .recall { grid-template-columns: 1fr; }
+    .recall-def { border-right: 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.16); }
+  }
   .scope { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .scope li { font-size: 13px; font-weight: 700; padding: 3px 9px; background: var(--house-soft); color: var(--house-deep); }
 
@@ -755,6 +779,9 @@
         <ul class="scope"><li>식사</li><li>주거</li><li>언어</li><li>문화</li><li>사회 규범</li><li>의료</li><li>행정</li><li>업무</li></ul>
       </div>
     </div>
+
+    <div class="sub-h rv"><b>RECALL</b><span>역부름</span><i></i></div>
+    <div class="recall rv" id="recall"></div>
   </div>
 </section>
 
@@ -929,6 +956,24 @@
       <div class="fcode-ex" aria-label="${esc(FC.example)}">${FC.parts.map(([v, l]) => `<div class="part"><b>${esc(v)}</b><span class="mono">${esc(l)}</span></div>`).join('<span class="dash" aria-hidden="true">-</span>')}</div>
       <div class="fcode-grades">${FC.grades.map(g => `
         <div class="grade"><h5>${esc(g.name)}<small>${esc(g.en)}</small></h5><ul>${g.scale.map(s => `<li>${esc(s)}</li>`).join('')}</ul><p>${esc(g.text)}</p></div>`).join('')}</div>`;
+  }
+
+  /* ---------- 01 역부름 ---------- */
+  const RC = W.recall;
+  if (RC) {
+    $('recall').innerHTML = `
+      <div class="recall-def">
+        <svg viewBox="0 0 60 70" aria-hidden="true"><polyline points="34,0 24,22 38,36 22,52 30,70"/></svg>
+        <h3>${esc(RC.ko)}<small>${esc(RC.en)}</small></h3>
+        <p>${esc(RC.text)}</p>
+      </div>
+      <div class="recall-hypo">
+        <p class="lab mono">INDEX 연구가설</p>
+        <div class="recall-eq">${RC.factors.map(f => `<span>${esc(f)}</span>`).join('<em>+</em>')}<em>→</em><b>정착도</b></div>
+        <div class="recall-bar" aria-hidden="true"></div>
+        <div class="recall-ends mono"><span>정착도 낮음 · 끌려가기 쉬움</span><span><b>정착도 높음 · 저항 경향</b></span></div>
+        <p>${esc(RC.hypo)}</p>
+      </div>`;
   }
 
   /* ---------- 02 기관 ---------- */
