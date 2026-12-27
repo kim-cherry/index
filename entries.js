@@ -77,7 +77,7 @@ window.INDEX_ENTRIES = [
     quote: '기어오르지 마, 자기야. 원래 내 앞에서는 무릎 꿇는 게 예의거든.',
     quoteNote: 'LOW · HUSKY · NEVER SORRY',
     tags: ['S급', '미친놈', '골초', '시말서', '플러팅', '또라이'],
-    links: { chat: { unsafety: 'https://share.crack.wrtn.ai/qvcjn9z', safety: 'https://share.crack.wrtn.ai/v849v7y' } }
+    links: { chat: 'https://share.crack.wrtn.ai/qvcjn9z' }  // 세이프티(나중에 추가 시): 'https://share.crack.wrtn.ai/v849v7y'
   },
   {
     id: 'mokseo',
@@ -128,6 +128,6 @@ window.INDEX_ENTRIES = [
     quote: '오늘의 손님들은 조금 거치시군요.',
     quoteNote: '균열 너머, 총구 앞에서',
     tags: ['해어화', '주인님', '금목서 향', '장발남', '기생', '순종남'],
-    links: { chat: { unsafety: 'https://share.crack.wrtn.ai/i4jven4', safety: 'https://share.crack.wrtn.ai/gan3uuw' } }
+    links: { chat: 'https://share.crack.wrtn.ai/i4jven4' }  // 세이프티(나중에 추가 시): 'https://share.crack.wrtn.ai/gan3uuw'
   }
 ];
