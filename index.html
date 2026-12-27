@@ -272,6 +272,7 @@
   .sat-rules li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid rgba(34, 27, 22, 0.14); font-size: 15px; }
   .sat-rules li b { font-weight: 800; color: var(--ink); }
   .sat-note { margin-top: 16px; padding: 12px 14px; background: var(--night); color: var(--paper-hi); font-size: 14.5px; font-weight: 700; }
+  .sat-note .mono { color: var(--rift); font-size: 10.5px; letter-spacing: 0.18em; margin-right: 8px; }
   @media (max-width: 960px) {
     .recall { grid-template-columns: 1fr; }
     .recall-def { border-right: 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.16); }
@@ -1320,6 +1321,7 @@
           <div class="sat-rules">
             <p class="lab mono">INDEX 관측 수칙</p>
             <ol>${SAT.rules.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ol>
+            ${SAT.warn ? `<p class="sat-note"><span class="mono">WARNING</span> ${esc(SAT.warn)}</p>` : ''}
           </div>
         </div>
         <p class="res-flow" aria-label="균열 노출, 포화도 축적, 공명, 흡수와 정화"><span>균열 노출</span><i>→</i><span>포화도 축적</span><i>→</i><b>공명</b><i>→</i><span>흡수 · 정화</span></p>
